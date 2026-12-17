@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import sizes from '../data/imageSizes.json'
 import { filmPoster, filmSrc } from '../data/work'
 import { Link } from './router'
@@ -35,8 +35,17 @@ export function Pic({ slug, img, alt, pos, sizes: sz = '(max-width: 720px) 100vw
 export const Marks = () => <i className="marks" aria-hidden="true" />
 
 export function Nav({ home }) {
+  /* clear over the landing, solid once the page moves on */
+  const [over, setOver] = useState(home)
+  useEffect(() => {
+    const stage = home && document.querySelector('.stage')
+    if (!stage) return setOver(false)
+    const io = new IntersectionObserver(([e]) => setOver(e.isIntersecting), { rootMargin: '0px 0px -92% 0px' })
+    io.observe(stage)
+    return () => io.disconnect()
+  }, [home])
   return (
-    <header className="nav">
+    <header className={`nav${home ? ' nav--home' : ''}${over ? ' nav--over' : ''}`}>
       <Link to="/" className="nav__logo" aria-label="Ayeshna Vinayak, home">
         <img src="/assets/work/av-logo-white.webp" alt="" width="40" height="40" />
       </Link>
@@ -50,38 +59,6 @@ export function Nav({ home }) {
         {home && <span>Open my&nbsp;</span>}CV
       </a>
     </header>
-  )
-}
-
-const prefersStill = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-/* Silent loop for the first screen. Holds the poster when motion is reduced. */
-export function LoopFilm({ film, label }) {
-  const ref = useRef(null)
-  const [still] = useState(prefersStill)
-  useEffect(() => {
-    const v = ref.current
-    if (!v) return
-    v.muted = true
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) v.play().catch(() => {})
-      else v.pause()
-    })
-    io.observe(v)
-    return () => io.disconnect()
-  }, [])
-  if (still) return <img src={filmPoster(film, 900)} alt={label} />
-  return (
-    <video
-      ref={ref}
-      src={filmSrc(film, 960)}
-      poster={filmPoster(film, 900)}
-      aria-label={label}
-      muted
-      loop
-      playsInline
-      preload="metadata"
-    />
   )
 }
 

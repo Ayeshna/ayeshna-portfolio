@@ -38,7 +38,7 @@ export const work = [
     slug: 'nanis-chutney',
     title: "Nani's Chutney",
     tags: ['Brand', 'Packaging'],
-    outcome: 'Sales up 25% in 3 months. Stocked at D-Mart in Mumbai and Pune.',
+    outcome: 'Sales up 25% in 3 months. Stocked at D-⁠Mart in Mumbai and Pune.',
     card: { img: 'sign', alt: "Nani's Chutney Co. round orange seal on a glass sign" },
     key: { img: 'pouches', alt: "Three Nani's Chutney pouches in orange and green on a yellow and teal set" },
     details: {
@@ -84,9 +84,9 @@ export const work = [
       numbers: [
         ['25%', 'more sales in the first 3 months'],
         ['6', 'packs designed as one range'],
-        ['2', 'cities on shelf at D-Mart, Mumbai and Pune'],
+        ['2', 'cities on shelf at D-⁠Mart, Mumbai and Pune'],
       ],
-      text: 'The packs reached supermarket shelves at D-Mart in Mumbai and Pune.',
+      text: 'The packs reached supermarket shelves at D-⁠Mart in Mumbai and Pune.',
     },
   },
   {
